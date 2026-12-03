@@ -2,13 +2,6 @@
 
 Firmware for a benchtop vascular flow model pump. It produces a pulsatile, heartbeat-like PWM drive, reads a pressure sensor, protects against overpressure and accepts text commands over serial.
 
-> **Assessment only. Not intended for any medical or clinical use.**
-
-- **Wokwi project:** `<paste your Wokwi link here>`
-- **Demo video:** `<paste your video link here>`
-
----
-
 ## Board and simulation
 
 | Item | Choice |
