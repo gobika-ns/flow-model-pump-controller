@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "gobika05-ns",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_pump", "top": -90, "left": 200, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_status", "top": -90, "left": 260, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_fault", "top": -90, "left": 320, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -20, "left": 190, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -20, "left": 250, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": -20, "left": 310, "attrs": { "value": "330" } },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 120, "left": 260, "attrs": { "color": "green" } },
+    { "type": "wokwi-potentiometer", "id": "pot", "top": 200, "left": 100, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D18", "r1:1", "green", [] ],
+    [ "r1:2", "led_pump:A", "green", [] ],
+    [ "led_pump:C", "esp:GND.1", "black", [] ],
+    [ "esp:D19", "r2:1", "green", [] ],
+    [ "r2:2", "led_status:A", "green", [] ],
+    [ "led_status:C", "esp:GND.1", "black", [] ],
+    [ "esp:D5", "r3:1", "red", [] ],
+    [ "r3:2", "led_fault:A", "red", [] ],
+    [ "led_fault:C", "esp:GND.1", "black", [] ],
+    [ "esp:D4", "btn:1.l", "blue", [] ],
+    [ "btn:2.l", "esp:GND.1", "black", [] ],
+    [ "pot:VCC", "esp:3V3", "red", [] ],
+    [ "pot:GND", "esp:GND.1", "black", [] ],
+    [ "pot:SIG", "esp:D34", "orange", [] ]
+  ],
+  "dependencies": {}
+}
