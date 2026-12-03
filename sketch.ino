@@ -1,21 +1,3 @@
-/*
- * Flow Model Pump Controller  (ESP32, ESP-IDF, FreeRTOS)
- * ------------------------------------------------------
- * ASSESSMENT ONLY - not intended for medical or clinical use.
- *
- * Architecture
- *   gptimer ISR (1 kHz) --notify--> control_task (high prio)
- *       - pulsatile PWM generation + soft ramp
- *       - ADC sampling @200 Hz, moving average, systolic/diastolic per beat
- *       - overpressure trip (-> FAULT, pump off), button debounce, LEDs
- *   comm_task (low prio)
- *       - UART0 command parser, 10 Hz CSV stream, NVS save
- *   cmd_queue: comm_task / button -> control_task (START, STOP, CLEAR, ...)
- *   Task watchdog: control_task must check in, else the chip resets.
- *
- * Pins:  PUMP PWM=GPIO18  STATUS LED=GPIO19  FAULT LED=GPIO5
- *        BUTTON=GPIO4 (to GND, internal pull-up)  PRESSURE (pot)=GPIO34 (ADC1_CH6)
- */
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
