@@ -154,3 +154,5 @@ For real sensors, replace the potentiometer with a 0-3.3 V pressure sensor and t
 
 ## Wiring diagram
 <img width="801" height="407" alt="image" src="https://github.com/user-attachments/assets/66abbbc1-32c5-4f01-be03-73353aa20df9" />
+## Wokwi link
+https://wokwi.com/projects/482387952745601025
