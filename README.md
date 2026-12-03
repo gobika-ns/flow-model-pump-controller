@@ -152,6 +152,10 @@ For real sensors, replace the potentiometer with a 0-3.3 V pressure sensor and t
 | `diagram.json` | Wokwi circuit |
 | `README.md` | This file |
 
+## Wiring diagram
+<img width="801" height="407" alt="image" src="https://github.com/user-attachments/assets/66abbbc1-32c5-4f01-be03-73353aa20df9" />
+
+
 ## Limitations
 
 - The pressure input is a potentiometer, so there is no real fluid response to the pump. Pressure follows the pot, not the pump output.
